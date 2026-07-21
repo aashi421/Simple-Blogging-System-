@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Read clean and premium articles on web development, modern design, lifestyle and education.">
+    <title>DevFlow | A Premium Blogging System</title>
+    
+    <!-- Link Stylesheet -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/index.html" class="logo">
+                ⚡ DevFlow
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="/index.html" class="nav-link active">Home</a></li>
+                <li id="admin-panel-link" style="display: none;"><a href="/admin/index.html" class="nav-link">Dashboard</a></li>
+            </ul>
+
+            <div class="nav-actions" id="nav-actions">
+                <!-- Populated dynamically via auth.js -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Header -->
+    <header class="hero">
+        <div class="hero-glow"></div>
+        <div class="container">
+            <h1>Insights, Tutorials &amp; Stories</h1>
+            <p>Welcome to our blogging platform. Explore top articles about software development, design patterns, education, and lifestyle.</p>
+            
+            <!-- Search Input Box -->
+            <div class="search-box">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="search-input" placeholder="Search posts by title or content...">
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+        <div class="search-filter-section">
+            <!-- Category Chips Filter -->
+            <ul class="category-chips" id="category-list">
+                <li class="chip active" data-id="">All Categories</li>
+                <!-- Populated dynamically -->
+            </ul>
+        </div>
+
+        <div class="content-grid">
+            <!-- Blog Posts Card Grid -->
+            <div class="blogs-grid" id="blogs-grid">
+                <!-- Skeleton Loaders appear here first -->
+                <div class="blog-card glass-panel loading-pulse" style="height: 380px;"></div>
+                <div class="blog-card glass-panel loading-pulse" style="height: 380px;"></div>
+                <div class="blog-card glass-panel loading-pulse" style="height: 380px;"></div>
+            </div>
+
+            <!-- Pagination buttons -->
+            <div class="pagination" id="pagination-controls" style="display: none;">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Global Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 DevFlow Blogging System. Built with ASP.NET Core &amp; Modern HTML/CSS/JS. No database required.</p>
+        </div>
+    </footer>
+
+    <!-- Load Client Scripts -->
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | DevFlow</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/index.html" class="logo">
+                ⚡ DevFlow <span style="font-size:12px; padding:2px 8px; border-radius:10px; background:var(--primary); color:white; margin-left:8px; font-weight:normal;">Admin</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="/index.html" class="nav-link">Home</a></li>
+                <li><a href="/admin/index.html" class="nav-link active">Dashboard</a></li>
+            </ul>
+
+            <div class="nav-actions" id="nav-actions">
+                <!-- User Profile Dropdown -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Split Screen Sidebar Layout -->
+    <div class="container admin-layout">
+        
+        <!-- Left Sidebar Navigation -->
+        <aside class="admin-sidebar">
+            <ul class="admin-sidebar-menu">
+                <li class="admin-menu-item active">
+                    <a href="/admin/index.html">📊 Dashboard</a>
+                </li>
+                <li class="admin-menu-item">
+                    <a href="/admin/categories.html">📂 Categories</a>
+                </li>
+                <li class="admin-menu-item">
+                    <a href="/index.html">🏠 View Site</a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Right Main Panel Content -->
+        <main class="admin-content">
+            <!-- Header Section -->
+            <div class="section-header">
+                <div>
+                    <h2>System Analytics</h2>
+                    <p style="color: var(--text-secondary); font-size:14px;">Summary of platform metrics and blog posts.</p>
+                </div>
+                <a href="/admin/blog-editor.html" class="btn btn-primary">✍️ Write New Post</a>
+            </div>
+
+            <!-- Dashboard Stats Row -->
+            <section class="stats-grid">
+                <!-- Blogs Card -->
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon">📝</div>
+                    <div class="stat-info">
+                        <h3 id="stat-blogs">-</h3>
+                        <p>Total Blogs</p>
+                    </div>
+                </div>
+
+                <!-- Categories Card -->
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon">📂</div>
+                    <div class="stat-info">
+                        <h3 id="stat-categories">-</h3>
+                        <p>Categories</p>
+                    </div>
+                </div>
+
+                <!-- Users Card -->
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <h3 id="stat-users">-</h3>
+                        <p>Registered Users</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Blog Post Grid/Table -->
+            <section class="glass-panel" style="padding: 24px;">
+                <div class="section-header">
+                    <h3>Manage Blog Posts</h3>
+                    
+                    <!-- Search Input inside Table -->
+                    <div class="search-box" style="margin: 0; max-width: 300px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" id="admin-blog-search" placeholder="Search posts..." style="padding: 10px 15px 10px 40px; font-size: 13px; border-radius: 6px;">
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Cover</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Author</th>
+                                <th>Published</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-blogs-table-body">
+                            <!-- Populated dynamically via admin.js -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination for blogs -->
+                <div class="pagination" id="admin-blogs-pagination" style="display: none;">
+                    <!-- Populated dynamically -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 DevFlow Blogging System. Admin Console.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>

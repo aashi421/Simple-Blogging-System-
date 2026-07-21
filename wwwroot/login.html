@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Access | DevFlow</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/index.html" class="logo">
+                ⚡ DevFlow
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="/index.html" class="nav-link">Home</a></li>
+            </ul>
+
+            <div class="nav-actions" id="nav-actions">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Auth Forms Wrapper -->
+    <main class="container auth-wrapper">
+        <!-- LOGIN CARD -->
+        <div class="auth-card glass-panel" id="login-card">
+            <div class="auth-header">
+                <h2>Welcome Back</h2>
+                <p>Login to manage articles, write content, and comment.</p>
+            </div>
+
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="login-username">Username or Email</label>
+                    <input type="text" id="login-username" class="form-control" placeholder="Enter username or email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;" id="login-submit-btn">
+                    <span>Login</span>
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                Don't have an account? <a href="#" onclick="toggleAuthMode('register'); return false;">Register Now</a>
+            </div>
+            
+            <div style="margin-top: 24px; padding-top: 16px; border-top: 1px dashed var(--border-color); font-size:12px; color: var(--text-muted); text-align: center;">
+                <p>🔑 Default Admin Account:</p>
+                <p>Username: <strong>admin</strong> | Password: <strong>Admin123!</strong></p>
+            </div>
+        </div>
+
+        <!-- REGISTER CARD -->
+        <div class="auth-card glass-panel" id="register-card" style="display: none;">
+            <div class="auth-header">
+                <h2>Create Account</h2>
+                <p>Join our blogging community and start writing.</p>
+            </div>
+
+            <form id="register-form" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="reg-username">Username</label>
+                    <input type="text" id="reg-username" class="form-control" placeholder="e.g. dev_jane" required minlength="3" maxlength="50">
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email Address</label>
+                    <input type="email" id="reg-email" class="form-control" placeholder="e.g. jane@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" class="form-control" placeholder="Min. 6 characters" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="reg-confirm">Confirm Password</label>
+                    <input type="password" id="reg-confirm" class="form-control" placeholder="Confirm your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;" id="register-submit-btn">
+                    <span>Register</span>
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                Already have an account? <a href="#" onclick="toggleAuthMode('login'); return false;">Login Instead</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 DevFlow Blogging System. Built with ASP.NET Core.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Redirect if already logged in
+            if (Auth.getUser()) {
+                window.location.href = '/index.html';
+                return;
+            }
+            Auth.initializeNavbar();
+        });
+
+        // Switch between login & registration cards
+        function toggleAuthMode(mode) {
+            const loginCard = document.getElementById('login-card');
+            const registerCard = document.getElementById('register-card');
+
+            if (mode === 'register') {
+                loginCard.style.display = 'none';
+                registerCard.style.display = 'block';
+                document.title = 'Create Account | DevFlow';
+            } else {
+                loginCard.style.display = 'block';
+                registerCard.style.display = 'none';
+                document.title = 'Account Access | DevFlow';
+            }
+        }
+
+        // Handle Login Submission
+        async function handleLogin(e) {
+            e.preventDefault();
+            const submitBtn = document.getElementById('login-submit-btn');
+            const username = document.getElementById('login-username').value;
+            const pass = document.getElementById('login-password').value;
+
+            setLoading(submitBtn, true, 'Logging in...');
+
+            try {
+                await Auth.login(username, pass);
+            } catch (error) {
+                setLoading(submitBtn, false, 'Login');
+            }
+        }
+
+        // Handle Register Submission
+        async function handleRegister(e) {
+            e.preventDefault();
+            const submitBtn = document.getElementById('register-submit-btn');
+            
+            const username = document.getElementById('reg-username').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const pass = document.getElementById('reg-password').value;
+            const confirmPass = document.getElementById('reg-confirm').value;
+
+            // Password check
+            if (pass !== confirmPass) {
+                showToast('Passwords do not match.', 'error');
+                return;
+            }
+
+            setLoading(submitBtn, true, 'Creating Account...');
+
+            try {
+                await Auth.register(username, email, pass);
+            } catch (error) {
+                setLoading(submitBtn, false, 'Register');
+            }
+        }
+
+        // Button Loading State Helper
+        function setLoading(btn, isLoading, text) {
+            if (isLoading) {
+                btn.disabled = true;
+                btn.innerHTML = `<div class="spinner"></div> <span>${text}</span>`;
+            } else {
+                btn.disabled = false;
+                btn.innerHTML = `<span>${text}</span>`;
+            }
+        }
+    </script>
+</body>
+</html>

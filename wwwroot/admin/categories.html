@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Categories | DevFlow</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/index.html" class="logo">
+                ⚡ DevFlow <span style="font-size:12px; padding:2px 8px; border-radius:10px; background:var(--primary); color:white; margin-left:8px; font-weight:normal;">Admin</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="/index.html" class="nav-link">Home</a></li>
+                <li><a href="/admin/index.html" class="nav-link">Dashboard</a></li>
+            </ul>
+
+            <div class="nav-actions" id="nav-actions">
+                <!-- Profile dropdown -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Side-split Layout -->
+    <div class="container admin-layout">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="admin-sidebar">
+            <ul class="admin-sidebar-menu">
+                <li class="admin-menu-item">
+                    <a href="/admin/index.html">📊 Dashboard</a>
+                </li>
+                <li class="admin-menu-item active">
+                    <a href="/admin/categories.html">📂 Categories</a>
+                </li>
+                <li class="admin-menu-item">
+                    <a href="/index.html">🏠 View Site</a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Categories Page Content -->
+        <main class="admin-content">
+            <div class="section-header">
+                <div>
+                    <h2>Category Management</h2>
+                    <p style="color: var(--text-secondary); font-size:14px;">Define and structure categories to filter blog posts.</p>
+                </div>
+                <button onclick="openCategoryModal()" class="btn btn-primary">➕ Add Category</button>
+            </div>
+
+            <!-- Categories Grid Table Panel -->
+            <section class="glass-panel" style="padding: 24px;">
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Category Name</th>
+                                <th>Description</th>
+                                <th>Created On</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-categories-table-body">
+                            <!-- Populated dynamically via admin.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ADD/EDIT CATEGORY MODAL DIALOG -->
+    <div class="modal" id="category-modal">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3 id="modal-title">➕ Add Category</h3>
+                <button onclick="closeCategoryModal()" class="close-btn">&times;</button>
+            </div>
+
+            <form id="category-form" onsubmit="handleCategorySubmit(event)">
+                <div class="form-group">
+                    <label for="cat-name">Category Name</label>
+                    <input type="text" id="cat-name" class="form-control" placeholder="e.g. Artificial Intelligence" required max="50">
+                </div>
+                <div class="form-group">
+                    <label for="cat-desc">Description</label>
+                    <textarea id="cat-desc" class="form-control" style="height: 100px; resize: none;" placeholder="Brief summary of category topics..." max="200"></textarea>
+                </div>
+                
+                <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+                    <button type="button" onclick="closeCategoryModal()" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" id="modal-save-btn" class="btn btn-primary">
+                        <span>Save Category</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 DevFlow Blogging System. Admin Console.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>

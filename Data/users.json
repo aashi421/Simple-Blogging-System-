@@ -1,0 +1,18 @@
+[
+  {
+    "Id": "9365e51c-c3c6-41b9-abce-565ea0c4ca8f",
+    "Username": "admin",
+    "Email": "admin@blog.com",
+    "PasswordHash": "$2a$11$fjv2bc3/qRvJ947HOljUseXIwpnlus4nb.nd9w61p.Jv3mwMnKjmu",
+    "Role": "Admin",
+    "CreatedAt": "2026-07-20T16:19:46.3740623Z"
+  },
+  {
+    "Id": "abab6430-2cfb-4d4a-8469-ecc69d0c62de",
+    "Username": "aashi",
+    "Email": "aashisajjan398@gmail.com",
+    "PasswordHash": "$2a$11$5Vd553C7v6iUojYbwLb.ROC10VOaUy9iSP/9yp74Vik7Un5wQ1UJe",
+    "Role": "User",
+    "CreatedAt": "2026-07-20T16:24:11.227317Z"
+  }
+]

@@ -1,0 +1,6 @@
+@BloggingSystem_HostAddress = http://localhost:5136
+
+GET {{BloggingSystem_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,38 @@
+[
+  {
+    "Id": "74f8688c-0797-4c58-801c-65e8829669d8",
+    "Title": "Getting Started with ASP.NET Core \u0026 Web APIs",
+    "Content": "ASP.NET Core is a cross-platform, high-performance, open-source framework for building modern, cloud-enabled, Internet-connected apps.\n\nIn this tutorial, we will explore the core features of ASP.NET Core, such as Dependency Injection, Middleware architectures, Routing, and Controllers. We will build a lightweight REST API that serves data and handles HTTP requests. This serves as an excellent foundation for any full-stack application.",
+    "ImagePath": "/uploads/seed-aspnet.svg",
+    "CategoryId": "11111111-1111-1111-1111-111111111111",
+    "AuthorId": "00000000-0000-0000-0000-000000000000",
+    "AuthorName": "System Administrator",
+    "CategoryName": "Technology",
+    "CreatedAt": "2026-07-15T16:19:46.4260144Z",
+    "ReadingTime": 3
+  },
+  {
+    "Id": "88cb7185-b923-4a44-b4b9-2133c45a8656",
+    "Title": "Mastering Modern CSS Grid and Flexbox layouts",
+    "Content": "Creating responsive layouts on the modern web doesn\u0027t require massive frameworks. By mastering CSS Grid and Flexbox, you can build intricate, fluid layouts that adapt to any screen size.\n\nFlexbox is excellent for one-dimensional layouts (a row or a column), while CSS Grid is perfect for two-dimensional grids. Combining these two utilities gives you full control over responsiveness, spacing, alignment, and responsiveness without adding unnecessary DOM nodes.",
+    "ImagePath": "/uploads/seed-css.svg",
+    "CategoryId": "44444444-4444-4444-4444-444444444444",
+    "AuthorId": "00000000-0000-0000-0000-000000000000",
+    "AuthorName": "System Administrator",
+    "CategoryName": "Design",
+    "CreatedAt": "2026-07-17T16:19:46.4260962Z",
+    "ReadingTime": 4
+  },
+  {
+    "Id": "fe71f238-76de-4232-ba03-0ed792253570",
+    "Title": "10 Tips for a Healthier and Balanced Work-Life Routine",
+    "Content": "With remote work becoming standard, separating work and personal life has become harder than ever. Maintaining a healthy boundary is crucial for long-term productivity and mental wellness.\n\n1. Set clear working hours.\n2. Dedicate a specific, ergonomic workspace.\n3. Take brief physical breaks every hour.\n4. Stay hydrated.\n5. Unplug from notifications post-work hours. Cultivating these small habits will prevent burnout and boost focus.",
+    "ImagePath": "/uploads/seed-lifestyle.svg",
+    "CategoryId": "22222222-2222-2222-2222-222222222222",
+    "AuthorId": "00000000-0000-0000-0000-000000000000",
+    "AuthorName": "System Administrator",
+    "CategoryName": "Lifestyle",
+    "CreatedAt": "2026-07-19T16:19:46.4260974Z",
+    "ReadingTime": 2
+  }
+]

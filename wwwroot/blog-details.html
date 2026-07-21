@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Details | DevFlow</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/index.html" class="logo">
+                ⚡ DevFlow
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="/index.html" class="nav-link">Home</a></li>
+                <li id="admin-panel-link" style="display: none;"><a href="/admin/index.html" class="nav-link">Dashboard</a></li>
+            </ul>
+
+            <div class="nav-actions" id="nav-actions">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Details Main Content -->
+    <main class="container">
+        <div class="blog-detail-container glass-panel" style="padding: 40px; margin-top: 50px;" id="detail-loader">
+            <!-- Loading Indicator -->
+            <div style="text-align: center; padding: 40px 0;">
+                <div class="spinner" style="margin: 0 auto 16px;"></div>
+                <p style="color: var(--text-secondary);">Loading article...</p>
+            </div>
+        </div>
+
+        <article class="blog-detail-container" id="detail-container" style="display: none;">
+            <div class="blog-detail-header">
+                <a href="/index.html" style="font-size: 14px; color: var(--primary); display: inline-flex; align-items: center; gap: 4px; margin-bottom: 24px;">← Back to Articles</a>
+                <br>
+                <span class="blog-detail-category" id="blog-category">Category</span>
+                <h1 class="blog-detail-title" id="blog-title">Post Title</h1>
+                
+                <div class="blog-detail-meta">
+                    <span id="blog-author-meta">✍️ By Admin</span>
+                    <span id="blog-date-meta">📅 Published on Date</span>
+                    <span id="blog-time-meta">⏱️ 5 min read</span>
+                </div>
+            </div>
+
+            <div class="blog-detail-hero-image">
+                <img id="blog-image" src="" alt="Blog Cover" onerror="this.src='/uploads/default-blog.svg';">
+            </div>
+
+            <div class="blog-detail-content" id="blog-content">
+                <!-- Content will be rendered here -->
+            </div>
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 DevFlow Blogging System. Built with ASP.NET Core.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            Auth.initializeNavbar();
+            
+            // Show Admin Link in navbar if admin
+            const adminLink = document.getElementById('admin-panel-link');
+            if (adminLink && Auth.isAdmin()) {
+                adminLink.style.display = 'block';
+            }
+
+            // Get ID from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const blogId = urlParams.get('id');
+
+            if (!blogId) {
+                showError("No blog post ID specified.");
+                return;
+            }
+
+            try {
+                const blog = await API.get(`/blogs/${blogId}`);
+                renderBlogDetails(blog);
+            } catch (error) {
+                showError(error.message || "Failed to load the blog post.");
+            }
+        });
+
+        function renderBlogDetails(blog) {
+            document.getElementById('detail-loader').style.display = 'none';
+            
+            const container = document.getElementById('detail-container');
+            container.style.display = 'block';
+
+            document.title = `${blog.title} | DevFlow`;
+            
+            document.getElementById('blog-category').textContent = blog.categoryName;
+            document.getElementById('blog-title').textContent = blog.title;
+            
+            const dateStr = new Date(blog.createdAt).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            document.getElementById('blog-author-meta').innerHTML = `✍️ By <strong>${escapeHtml(blog.authorName)}</strong>`;
+            document.getElementById('blog-date-meta').textContent = `📅 ${dateStr}`;
+            document.getElementById('blog-time-meta').textContent = `⏱️ ${blog.readingTime} min read`;
+            
+            const imageEl = document.getElementById('blog-image');
+            imageEl.src = blog.imagePath;
+            imageEl.alt = blog.title;
+
+            // Format content paragraphs
+            const contentEl = document.getElementById('blog-content');
+            contentEl.innerHTML = '';
+            
+            // Split content by two newlines for paragraphs
+            const paragraphs = blog.content.split(/\n\s*\n/);
+            paragraphs.forEach(p => {
+                if (p.trim()) {
+                    const pEl = document.createElement('p');
+                    // Swap single newlines with line breaks, preserve spaces, escape HTML
+                    pEl.innerHTML = escapeHtml(p.trim()).replace(/\n/g, '<br>');
+                    contentEl.appendChild(pEl);
+                }
+            });
+        }
+
+        function showError(message) {
+            const loader = document.getElementById('detail-loader');
+            loader.className = "blog-detail-container glass-panel";
+            loader.style.borderColor = "var(--error)";
+            loader.innerHTML = `
+                <div style="text-align: center; color: var(--error);">
+                    <p style="font-size: 24px; font-weight: bold; margin-bottom: 8px;">⚠️ Article Error</p>
+                    <p>${escapeHtml(message)}</p>
+                    <a href="/index.html" class="btn btn-secondary" style="margin-top: 20px;">Return Home</a>
+                </div>
+            `;
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+    </script>
+</body>
+</html>
